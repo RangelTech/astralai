@@ -133,7 +133,7 @@
   "botao": "Quero meu mapa completo",
   "garantia": "7 dias. Se não fizer sentido para você, devolvemos tudo.",
   "garantia_curta": "Garantia de 7 dias",
-  "contador": true,
+  "contador": false,
   "faq": [
    {
     "p": "Como recebo?",

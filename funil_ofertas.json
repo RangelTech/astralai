@@ -82,5 +82,27 @@
    "recorrente": true,
    "descricao": "Sua guia de IA conhece o seu material: tire dúvidas, receba a carta do dia e as previsões no WhatsApp. 30 dias; renova por Pix só se você quiser."
   }
+ },
+ "_combos": {
+  "numerologia": {
+   "ano2027": "8f726q9",
+   "zap": "vwmxu4f",
+   "ano2027+zap": "ukxitcz"
+  },
+  "mapa": {
+   "numerologia": "eo9bsiw",
+   "zap": "39ems3i",
+   "numerologia+zap": "cer76a9"
+  },
+  "ano-2027": {
+   "numerologia": "tzf6rf7",
+   "zap": "3e5qtqq",
+   "numerologia+zap": "35viemb"
+  },
+  "casal": {
+   "ano2027": "76ddmif",
+   "zap": "32y2ugy",
+   "ano2027+zap": "exqh2cq"
+  }
  }
 }

@@ -500,7 +500,11 @@ def carregar_ofertas(caminho: Path) -> dict[str, dict[str, Oferta]]:
     if not caminho.exists():
         return {}
     bruto = json.loads(caminho.read_text(encoding="utf-8"))
-    return {porta: {cod: Oferta(codigo=cod, **o) for cod, o in itens.items()} for porta, itens in bruto.items()}
+    return {porta: {cod: Oferta(codigo=cod, **o) for cod, o in itens.items()} for porta, itens in bruto.items() if not porta.startswith("_")}
+
+
+def carregar_combos(caminho: Path) -> dict[str, dict[str, str]]:
+    return json.loads(caminho.read_text(encoding="utf-8")).get("_combos", {}) if caminho.exists() else {}
 
 
 def montar(app, cfg, llm=None, enviar_email=None) -> Funil:
@@ -523,7 +527,7 @@ def montar(app, cfg, llm=None, enviar_email=None) -> Funil:
               webhook_segredo=os.environ.get("ASTRALAI_FUNIL_WEBHOOK", "") or cfg.cakto_segredo,
               sdk_client_id=os.environ.get("CAKTO_SDK_CLIENT_ID", ""), pixel_id=os.environ.get("ASTRALAI_PIXEL", ""),
               tema={"fundo": "#0e0b1f", "card": "#171233", "card2": "#1f1842", "linha": "#2e2656", "cor": "#d4b06a", "cor2": "#9b7bff"},
-              whatsapp_suporte="5562999671998")
+              whatsapp_suporte="5562999671998", combos=carregar_combos(RAIZ / "funil_ofertas.json"))
     caixa["f"] = f
     f.db.ex("CREATE TABLE IF NOT EXISTS guia_zap (lead TEXT PRIMARY KEY, nome TEXT, email TEXT, whatsapp TEXT, porta TEXT, desde REAL, ate REAL)")
     return registrar(app, f)

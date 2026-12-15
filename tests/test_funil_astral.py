@@ -82,3 +82,13 @@ def test_carta_cai_no_padrao_se_ia_falhar():
     def quebra(m):
         raise RuntimeError("fora")
     assert "Maria, este material" in funil_astral.montar_html(lead, "numerologia", "Astral", llm=quebra)
+
+
+def test_toda_combinacao_de_adicionais_tem_oferta():
+    from pathlib import Path
+    raiz = Path(funil_astral.RAIZ) / "funil_ofertas.json"
+    ofs, combos = funil_astral.carregar_ofertas(raiz), funil_astral.carregar_combos(raiz)
+    for porta, itens in ofs.items():
+        extras = sorted(k for k in itens if k != "principal")
+        for chave in [extras[0], extras[1], "+".join(extras)]:
+            assert combos[porta].get(chave), (porta, chave)
