@@ -92,3 +92,12 @@ def test_toda_combinacao_de_adicionais_tem_oferta():
         extras = sorted(k for k in itens if k != "principal")
         for chave in [extras[0], extras[1], "+".join(extras)]:
             assert combos[porta].get(chave), (porta, chave)
+
+
+def test_guia_zap_so_aparece_com_o_robo_ligado(tmp_path, monkeypatch):
+    monkeypatch.delenv("ASTRALAI_GUIA_ZAP", raising=False)
+    c = TestClient(criar_app(Config(dados=str(tmp_path / "a"), segredo_sessao="s", dev=True), llm=lambda m: CARTA))
+    assert "zap" not in [o["codigo"] for o in c.get("/api/funil/quiz/numerologia").json()["ofertas"]]
+    monkeypatch.setenv("ASTRALAI_GUIA_ZAP", "1")
+    c = TestClient(criar_app(Config(dados=str(tmp_path / "b"), segredo_sessao="s", dev=True), llm=lambda m: CARTA))
+    assert "zap" in [o["codigo"] for o in c.get("/api/funil/quiz/numerologia").json()["ofertas"]]

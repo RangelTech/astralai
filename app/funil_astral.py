@@ -520,8 +520,11 @@ def montar(app, cfg, llm=None, enviar_email=None) -> Funil:
         caixa["f"].db.ex("INSERT OR REPLACE INTO guia_zap VALUES (?,?,?,?,?,?,?)", lead["id"], d.get("nome", ""), d.get("email", ""),
                          d.get("whatsapp", ""), lead["porta"], time.time(), time.time() + 31 * 86400)
 
+    ofertas = carregar_ofertas(RAIZ / "funil_ofertas.json")
+    if os.environ.get("ASTRALAI_GUIA_ZAP") != "1":  # só vende a guia no WhatsApp depois que o chip do robô estiver ligado
+        ofertas = {porta: {k: o for k, o in itens.items() if k != "zap"} for porta, itens in ofertas.items()}
     f = Funil(produto="astral", marca=marca, pasta_quizzes=str(RAIZ / "quizzes"), pasta_dados=os.path.join(cfg.dados, "funil"),
-              ofertas=carregar_ofertas(RAIZ / "funil_ofertas.json"), previa=previa, gerar=gerador(marca, llm),
+              ofertas=ofertas, previa=previa, gerar=gerador(marca, llm),
               cakto=Cakto(os.environ.get("CAKTO_CLIENT_ID", ""), os.environ.get("CAKTO_CLIENT_SECRET", "")),
               base_url=cfg.base_url, enviar_email=enviar_email, ativar_bump=ativar_bump,
               webhook_segredo=os.environ.get("ASTRALAI_FUNIL_WEBHOOK", "") or cfg.cakto_segredo,
