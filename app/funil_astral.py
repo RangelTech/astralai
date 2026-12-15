@@ -160,7 +160,7 @@ CSS = """
 @page { size: A4; margin: 22mm 20mm 20mm; background: #fbf8f2;
   @bottom-center { content: "{marca} · " counter(page); font: 8pt 'Inter'; color: #9a8f7c; } }
 @page capa { margin: 0; background: #0e0b1f; @bottom-center { content: none; } }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; font-variant-numeric: lining-nums; }
 body { font-family: 'Inter'; font-size: 10.2pt; line-height: 1.6; color: #241e33; }
 h1, h2, h3, .serif { font-family: 'Cormorant'; font-weight: 600; color: #1b1530; }
 h2 { font-size: 26pt; line-height: 1.1; margin: 0 0 4mm; }
@@ -178,7 +178,7 @@ h3 { font-size: 15pt; margin: 6mm 0 2mm; }
 .intro { font: italic 400 14pt 'Cormorant'; color: #4b4160; margin: 0 0 6mm; }
 .bloco { margin-bottom: 9mm; }
 .numgrande { display: flex; gap: 7mm; align-items: center; margin: 4mm 0 5mm; padding: 6mm; border-radius: 5mm; background: #fff; border: .5pt solid #eadfc8; }
-.numgrande .n { flex: 0 0 30mm; height: 30mm; border-radius: 15mm; background: #1b1530; color: #e9cf95; font: 600 40pt 'Cormorant'; text-align: center; line-height: 30mm; }
+.numgrande .n { flex: 0 0 30mm; height: 30mm; border-radius: 15mm; background: #1b1530; color: #e9cf95; font: 300 34pt 'Inter'; text-align: center; line-height: 30mm; }
 .numgrande .t b { display: block; font: 600 16pt 'Cormorant'; color: #1b1530; }
 .numgrande .t span { color: #6b6280; font-size: 9pt; }
 .duas { display: flex; gap: 5mm; }
@@ -194,12 +194,12 @@ table.tab { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
 table.tab td, table.tab th { padding: 1.7mm 2.4mm; border-bottom: .5pt solid #eadfc8; vertical-align: top; text-align: left; }
 table.tab th { font: 600 7.2pt 'Inter'; letter-spacing: 1.2pt; text-transform: uppercase; color: #a8853f; }
 table.tab td.m { width: 24mm; font: 600 12pt 'Cormorant'; color: #1b1530; }
-table.tab td.k { width: 10mm; text-align: center; font: 600 13pt 'Cormorant'; color: #a8853f; }
+table.tab td.k { width: 10mm; text-align: center; font: 600 11pt 'Inter'; color: #a8853f; }
 .roda { text-align: center; margin: 2mm 0 4mm; }
 .mini { color: #7b7290; font-size: 8.4pt; }
 .grade4 { display: flex; flex-wrap: wrap; gap: 3.5mm; margin: 3mm 0 5mm; }
 .grade4 > div { flex: 1 1 22mm; background: #fff; border: .5pt solid #eadfc8; border-radius: 4mm; padding: 3.5mm 4mm; }
-.grade4 b { display: block; font: 600 20pt 'Cormorant'; color: #1b1530; line-height: 1.1; }
+.grade4 b { display: block; font: 400 17pt 'Inter'; color: #1b1530; line-height: 1.1; }
 .grade4 span { font: 600 7pt 'Inter'; letter-spacing: 1.4pt; text-transform: uppercase; color: #a8853f; }
 .fim { text-align: center; margin-top: 12mm; color: #6b6280; }
 .fim b { font: 600 16pt 'Cormorant'; color: #1b1530; display: block; margin-bottom: 2mm; }
