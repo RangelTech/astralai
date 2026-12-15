@@ -36,10 +36,10 @@ ESTATICO = Path(__file__).resolve().parent.parent / "static"
 GRATIS_MSGS_DIA = 12
 
 PLANOS = {
-    "plus": {"nome": "Plus", "preco": 29.90, "depois": 39.90,
+    "plus": {"nome": "Plus", "preco": 39.90,
              "itens": ["Conversa sem limite com a sua guia, que lembra de tudo", "Tarô de 3 e de 5 cartas", "Mapa astral completo", "Sinastria (compatibilidade)",
                        "Leituras guardadas no histórico"]},
-    "premium": {"nome": "Premium", "preco": 59.90, "depois": 79.90,
+    "premium": {"nome": "Premium", "preco": 79.90,
                 "itens": ["Tudo do Plus", "Mapas e sinastrias para a família toda", "Previsão do mês pelo seu mapa",
                           "Ritual de limpeza energética guiado", "Atendimento prioritário"]},
 }
