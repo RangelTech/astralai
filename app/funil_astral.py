@@ -16,6 +16,7 @@ import random
 import time
 from pathlib import Path
 
+from produtos_core import ia_zap
 from produtos_core.funil import Cakto, Funil, FunilErro, Oferta, registrar
 
 from app import astro
@@ -508,29 +509,35 @@ def carregar_combos(caminho: Path) -> dict[str, dict[str, str]]:
 
 
 def montar(app, cfg, llm=None, enviar_email=None) -> Funil:
-    """Liga o funil no app. Assinantes da guia no WhatsApp (bump "zap") ficam na tabela guia_zap do funil.db."""
+    """Liga o funil no app. A guia no WhatsApp (bump "zap") é a IA do produtos_core.ia_zap (assinantes em ia_assinantes)."""
     import os
     marca = "Astral"
-    caixa: dict = {}
-
-    def ativar_bump(lead: dict, codigo: str):
-        if codigo != "zap":
-            return
-        d = lead["dados"]
-        caixa["f"].db.ex("INSERT OR REPLACE INTO guia_zap VALUES (?,?,?,?,?,?,?)", lead["id"], d.get("nome", ""), d.get("email", ""),
-                         d.get("whatsapp", ""), lead["porta"], time.time(), time.time() + 31 * 86400)
-
     ofertas = carregar_ofertas(RAIZ / "funil_ofertas.json")
     if os.environ.get("ASTRALAI_GUIA_ZAP") != "1":  # só vende a guia no WhatsApp depois que o chip do robô estiver ligado
         ofertas = {porta: {k: o for k, o in itens.items() if k != "zap"} for porta, itens in ofertas.items()}
     f = Funil(produto="astral", marca=marca, pasta_quizzes=str(RAIZ / "quizzes"), pasta_dados=os.path.join(cfg.dados, "funil"),
               ofertas=ofertas, previa=previa, gerar=gerador(marca, llm),
               cakto=Cakto(os.environ.get("CAKTO_CLIENT_ID", ""), os.environ.get("CAKTO_CLIENT_SECRET", "")),
-              base_url=cfg.base_url, enviar_email=enviar_email, ativar_bump=ativar_bump,
+              base_url=cfg.base_url, enviar_email=enviar_email,
               webhook_segredo=os.environ.get("ASTRALAI_FUNIL_WEBHOOK", "") or cfg.cakto_segredo,
               sdk_client_id=os.environ.get("CAKTO_SDK_CLIENT_ID", ""), pixel_id=os.environ.get("ASTRALAI_PIXEL", ""),
               tema={"fundo": "#0e0b1f", "card": "#171233", "card2": "#1f1842", "linha": "#2e2656", "cor": "#d4b06a", "cor2": "#9b7bff"},
               whatsapp_suporte="5562999671998", combos=carregar_combos(RAIZ / "funil_ofertas.json"))
-    caixa["f"] = f
-    f.db.ex("CREATE TABLE IF NOT EXISTS guia_zap (lead TEXT PRIMARY KEY, nome TEXT, email TEXT, whatsapp TEXT, porta TEXT, desde REAL, ate REAL)")
-    return registrar(app, f)
+    registrar(app, f)
+    ia_zap.ligar(app, f, 7200001, prompt_guia, "ASTRALAI", "ASTRALAI_GUIA_ZAP", llm_base=cfg.llm_base, llm_key=cfg.llm_key, modelo=cfg.llm_modelo)
+    return f
+
+
+def prompt_guia(lead: dict) -> str:
+    """Papel da Guia Astral no WhatsApp (bump). Leva o resumo do mapa e da numerologia da pessoa quando dá para calcular."""
+    try:
+        p = _pessoa(lead)
+        base = json.dumps(p, ensure_ascii=False, default=str)[:1200]
+    except Exception:  # noqa: BLE001
+        base = ""
+    return ("Você é a Guia Astral, astróloga, numeróloga e taróloga de IA. O cliente comprou o material personalizado e conversa "
+            "com você no WhatsApp. Responde tudo de astrologia (mapa, trânsitos, compatibilidade, casas, retorno de Saturno), "
+            "numerologia (ano pessoal, números do nome e da data), tarô (tire cartas quando pedirem e interprete), cristais, rituais "
+            "simples, fases da lua, amor, dinheiro e carreira à luz do mapa. Fala com carinho, de forma concreta, sem enrolar, e "
+            "sem prometer o que não depende dela. Dados calculados da pessoa: " + base)
+
