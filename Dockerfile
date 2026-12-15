@@ -1,6 +1,8 @@
 FROM python:3.12-slim
 RUN useradd --system --uid 10001 --no-create-home app && mkdir /data && chown 10001:10001 /data
 WORKDIR /srv
+# WeasyPrint (PDF dos relatórios do funil): Pango + fontes com glifos de signos/planetas
+RUN apt-get update && apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 # efemérides DE421 (NASA/JPL, domínio público) dentro da imagem: o mapa astral não depende de rede
@@ -8,6 +10,8 @@ RUN mkdir -p /srv/efem && python -c "from skyfield.api import Loader; Loader('/s
 COPY app ./app
 COPY static ./static
 COPY skills ./skills
+COPY quizzes ./quizzes
+COPY funil_ofertas.json ./
 ARG GIT_COMMIT=dev
 ENV GIT_COMMIT=${GIT_COMMIT} PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 ASTRALAI_DADOS=/data ASTRALAI_EFEM=/srv/efem HOME=/tmp
 USER 10001

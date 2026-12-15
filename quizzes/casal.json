@@ -1,0 +1,119 @@
+{
+ "titulo": "Compatibilidade",
+ "titulo_pagina": "Vocês combinam? | Astral",
+ "descricao": "A compatibilidade de vocês pelos números e pelos signos.",
+ "capa": {
+  "titulo": "Vocês combinam de verdade?",
+  "texto": "Pelos signos e pelos números, descubra a sintonia do casal, onde se completam e o que causa as brigas.",
+  "selos": [
+   "Prévia grátis",
+   "2 minutos",
+   "Para casais e paqueras"
+  ],
+  "botao": "Ver a nossa sintonia"
+ },
+ "passos": [
+  {
+   "id": "situacao",
+   "tipo": "escolha",
+   "pergunta": "Qual a situação de vocês?",
+   "opcoes": [
+    {
+     "t": "Namorando ou casados",
+     "v": "juntos"
+    },
+    {
+     "t": "Começando a sair",
+     "v": "comecando"
+    },
+    {
+     "t": "Em crise",
+     "v": "crise"
+    },
+    {
+     "t": "Separados, mas penso nele(a)",
+     "v": "separados"
+    }
+   ]
+  },
+  {
+   "id": "nome",
+   "tipo": "texto",
+   "pergunta": "O seu nome completo",
+   "placeholder": "Ex.: Ana Paula Lima",
+   "min": 5
+  },
+  {
+   "id": "nascimento",
+   "tipo": "data",
+   "pergunta": "Qual a sua data de nascimento?"
+  },
+  {
+   "id": "nome2",
+   "tipo": "texto",
+   "pergunta": "E o nome completo da outra pessoa?",
+   "placeholder": "Ex.: Carlos Eduardo Rocha",
+   "min": 5
+  },
+  {
+   "id": "nascimento2",
+   "tipo": "data",
+   "pergunta": "Data de nascimento da outra pessoa"
+  },
+  {
+   "id": "carregando",
+   "tipo": "carregando",
+   "titulo": "Cruzando os dois mapas",
+   "segundos": 7,
+   "itens": [
+    "Calculando os números de cada um",
+    "Comparando os elementos dos signos",
+    "Encontrando os pontos de atrito",
+    "Medindo a sintonia do casal"
+   ]
+  },
+  {
+   "id": "contato",
+   "tipo": "dados",
+   "campos": [
+    "email",
+    "whatsapp"
+   ],
+   "pergunta": "{nome}, seu resultado está pronto",
+   "ajuda": "Para onde mando a sua leitura? Seus dados ficam só com a gente.",
+   "botao": "Ver meu resultado"
+  }
+ ],
+ "resultado": {
+  "selo": "Sua prévia gratuita",
+  "inclui": [
+   "A sintonia do casal explicada",
+   "O que cada um traz para a relação",
+   "O que causa as brigas e como evitar",
+   "O casal em 2027",
+   "Carta para vocês dois"
+  ],
+  "botao": "Quero a leitura do casal",
+  "garantia": "7 dias. Se não fizer sentido para você, devolvemos tudo.",
+  "garantia_curta": "Garantia de 7 dias",
+  "contador": true,
+  "faq": [
+   {
+    "p": "Como recebo?",
+    "r": "Na hora, nesta mesma tela, em PDF. Também mando no seu e-mail para você guardar."
+   },
+   {
+    "p": "É feito para mim mesmo?",
+    "r": "Sim. Os cálculos usam o seu nome completo e a sua data (e no mapa, hora e cidade). Cada material é único."
+   },
+   {
+    "p": "Como funciona a guia no WhatsApp?",
+    "r": "Uma guia de IA que conhece o seu material e responde dúvidas, tira carta do dia e manda a previsão. R$ 14,90 por mês, cancela quando quiser."
+   },
+   {
+    "p": "E se eu não gostar?",
+    "r": "Garantia de 7 dias: devolvemos o valor, sem perguntas."
+   }
+  ]
+ }
+}

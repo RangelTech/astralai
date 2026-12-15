@@ -1,0 +1,86 @@
+{
+ "numerologia": {
+  "principal": {
+   "nome": "Mapa Numerológico Completo",
+   "preco": 9.9,
+   "oferta_cakto": "d7ji6fd",
+   "descricao": "PDF personalizado com o seu nome e a sua data, entregue na hora."
+  },
+  "ano2027": {
+   "nome": "Seu 2027 Mês a Mês",
+   "preco": 9.9,
+   "oferta_cakto": "suvb2eb",
+   "descricao": "Os 12 meses de 2027 pelo seu Ano Pessoal: os meses do dinheiro, do amor e das mudanças."
+  },
+  "zap": {
+   "nome": "Guia Astral no WhatsApp",
+   "preco": 14.9,
+   "oferta_cakto": "ghz8nkm",
+   "recorrente": true,
+   "descricao": "Sua guia de IA conhece o seu material: tire dúvidas, receba a carta do dia e as previsões no WhatsApp. 30 dias; renova por Pix só se você quiser."
+  }
+ },
+ "mapa": {
+  "principal": {
+   "nome": "Mapa Astral Completo",
+   "preco": 19.9,
+   "oferta_cakto": "vdc2gby",
+   "descricao": "PDF personalizado com a roda do seu céu e os 10 planetas explicados."
+  },
+  "numerologia": {
+   "nome": "Numerologia Completa",
+   "preco": 7.9,
+   "oferta_cakto": "yszh447",
+   "descricao": "Seus 5 números (Destino, Expressão, Alma, Personalidade e Ano) explicados, em PDF."
+  },
+  "zap": {
+   "nome": "Guia Astral no WhatsApp",
+   "preco": 14.9,
+   "oferta_cakto": "ghz8nkm",
+   "recorrente": true,
+   "descricao": "Sua guia de IA conhece o seu material: tire dúvidas, receba a carta do dia e as previsões no WhatsApp. 30 dias; renova por Pix só se você quiser."
+  }
+ },
+ "ano-2027": {
+  "principal": {
+   "nome": "Seu 2027 Mês a Mês",
+   "preco": 14.9,
+   "oferta_cakto": "puhuuz3",
+   "descricao": "PDF personalizado: o tema do seu ano e os 12 meses, um por um."
+  },
+  "numerologia": {
+   "nome": "Numerologia Completa",
+   "preco": 7.9,
+   "oferta_cakto": "yszh447",
+   "descricao": "Seus 5 números (Destino, Expressão, Alma, Personalidade e Ano) explicados, em PDF."
+  },
+  "zap": {
+   "nome": "Guia Astral no WhatsApp",
+   "preco": 14.9,
+   "oferta_cakto": "ghz8nkm",
+   "recorrente": true,
+   "descricao": "Sua guia de IA conhece o seu material: tire dúvidas, receba a carta do dia e as previsões no WhatsApp. 30 dias; renova por Pix só se você quiser."
+  }
+ },
+ "casal": {
+  "principal": {
+   "nome": "Compatibilidade do Casal",
+   "preco": 19.9,
+   "oferta_cakto": "3esdmoz",
+   "descricao": "PDF personalizado para vocês dois: sintonia, atritos e o casal em 2027."
+  },
+  "ano2027": {
+   "nome": "Seu 2027 Mês a Mês",
+   "preco": 9.9,
+   "oferta_cakto": "suvb2eb",
+   "descricao": "Os 12 meses de 2027 pelo seu Ano Pessoal: os meses do dinheiro, do amor e das mudanças."
+  },
+  "zap": {
+   "nome": "Guia Astral no WhatsApp",
+   "preco": 14.9,
+   "oferta_cakto": "ghz8nkm",
+   "recorrente": true,
+   "descricao": "Sua guia de IA conhece o seu material: tire dúvidas, receba a carta do dia e as previsões no WhatsApp. 30 dias; renova por Pix só se você quiser."
+  }
+ }
+}

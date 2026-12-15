@@ -421,6 +421,10 @@ def criar_app(cfg: Config | None = None, llm=None, geocod=None) -> FastAPI:
     def painel():
         return FileResponse(ESTATICO / "painel.html")
 
+    # ------------------------------------------------ funil de venda (spec 106): /q/<porta> → PDF pago → guia no WhatsApp
+    from app import funil_astral
+    app.state.funil = funil_astral.montar(app, cfg, llm=chamar_llm if (llm or cfg.llm_key) else None,
+                                          enviar_email=lambda para, assunto, corpo: mailer.enviar(cfg, para, assunto, "Seu material da Astral está pronto.", corpo))
     return app
 
 
