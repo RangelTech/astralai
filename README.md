@@ -1,12 +1,12 @@
 <!-- readme-padrao -->
 # Astral AI
 
-> Guia espiritual por chat. A pessoa conversa a qualquer hora sobre tarô, baralho cigano, numerologia, mapa astral, cristais, sonhos e espiritualidade. A guia lembra de tudo o que a pessoa contou (nomes, situações, leituras) e usa o mapa astral e os números calculados de verdade. Grátis: 12 mensagens por dia. Plus R$ 29,90 e Premium R$ 59,90 pela Cakto.
+> Guia espiritual por chat. A pessoa conversa a qualquer hora sobre tarô, baralho cigano, numerologia, mapa astral, cristais, sonhos e espiritualidade. A guia lembra de tudo o que a pessoa contou (nomes, situações, leituras) e usa o mapa astral e os números calculados de verdade. Grátis: 12 mensagens por dia. Plus R$ 39,90 e Premium R$ 79,90 pela Cakto.
 
 ![Tela inicial do Astral AI](docs/img/landing.webp)
 
 ## O que é
-Guia espiritual por chat. A pessoa conversa a qualquer hora sobre tarô, baralho cigano, numerologia, mapa astral, cristais, sonhos e espiritualidade. A guia lembra de tudo o que a pessoa contou (nomes, situações, leituras) e usa o mapa astral e os números calculados de verdade. Grátis: 12 mensagens por dia. Plus R$ 29,90 e Premium R$ 59,90 pela Cakto.
+Guia espiritual por chat. A pessoa conversa a qualquer hora sobre tarô, baralho cigano, numerologia, mapa astral, cristais, sonhos e espiritualidade. A guia lembra de tudo o que a pessoa contou (nomes, situações, leituras) e usa o mapa astral e os números calculados de verdade. Grátis: 12 mensagens por dia. Plus R$ 39,90 e Premium R$ 79,90 pela Cakto.
 
 Estado: **no ar**. Produto da Rangel Tech, vendido pela Cakto (conta do Lucas). Registro único dos produtos: `vps_rt_infra/registro/produtos.yml` (spec 57).
 
